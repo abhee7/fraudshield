@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="FraudShield — Detect Fraud. Protect Every Transaction.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#16285f"/>
+      <stop offset="0.55" stop-color="#2c50b0"/>
+      <stop offset="1" stop-color="#3f6ad8"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="1050" cy="80" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8ab6ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#8ab6ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shield" x1="6" y1="3" x2="26" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#bcd4ff"/>
+    </linearGradient>
+    <linearGradient id="meter" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3ac47d"/>
+      <stop offset="0.6" stop-color="#f7b924"/>
+      <stop offset="0.85" stop-color="#f06a24"/>
+      <stop offset="1" stop-color="#d92550"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#04091a" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="400" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="400" rx="24" fill="url(#grid)"/>
+  <rect width="1280" height="400" rx="24" fill="url(#glow)"/>
+
+  <!-- Shield mark (FraudShield logo, scaled 4.4x) -->
+  <g transform="translate(70 110) scale(4.4)">
+    <path d="M16 3.5 5.5 7.4v7.9c0 6.1 4.3 11.4 10.5 13.2 6.2-1.8 10.5-7.1 10.5-13.2V7.4L16 3.5Z"
+          fill="#ffffff" fill-opacity="0.14" stroke="url(#shield)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M9.8 16.6h3.1l1.7-3.9 2.6 7.4 1.7-3.5h3.3" fill="none" stroke="#ffffff" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Title -->
+  <g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="232" y="172" fill="#ffffff" font-size="76" font-weight="700" letter-spacing="-1.5">FraudShield</text>
+    <text x="235" y="222" fill="#dbe4f9" font-size="29" font-weight="500">Detect Fraud. Protect Every Transaction.</text>
+    <text x="235" y="268" fill="#bcd4ff" font-size="19" font-weight="400" fill-opacity="0.9">Credit-card fraud detection with ML, FastAPI and React</text>
+
+    <!-- Tech chips -->
+    <g font-size="15" font-weight="600" fill="#ffffff">
+      <rect x="235" y="300" width="98" height="34" rx="17" fill="#ffffff" fill-opacity="0.14"/>
+      <text x="284" y="322" text-anchor="middle">XGBoost</text>
+      <rect x="343" y="300" width="118" height="34" rx="17" fill="#ffffff" fill-opacity="0.14"/>
+      <text x="402" y="322" text-anchor="middle">scikit-learn</text>
+      <rect x="471" y="300" width="96" height="34" rx="17" fill="#ffffff" fill-opacity="0.14"/>
+      <text x="519" y="322" text-anchor="middle">FastAPI</text>
+      <rect x="577" y="300" width="86" height="34" rx="17" fill="#ffffff" fill-opacity="0.14"/>
+      <text x="620" y="322" text-anchor="middle">React</text>
+      <rect x="673" y="300" width="110" height="34" rx="17" fill="#ffffff" fill-opacity="0.14"/>
+      <text x="728" y="322" text-anchor="middle">TypeScript</text>
+    </g>
+
+    <!-- Result card -->
+    <g filter="url(#shadow)">
+      <rect x="862" y="70" width="350" height="262" rx="16" fill="#ffffff"/>
+    </g>
+    <rect x="862" y="70" width="350" height="262" rx="16" fill="none" stroke="#e2e7ef"/>
+    <rect x="886" y="94" width="302" height="62" rx="10" fill="#fdecef" stroke="#f5b8c6"/>
+    <circle cx="919" cy="125" r="18" fill="#c4183f"/>
+    <path d="M919 113.5 910.5 116.6v6.3c0 4.9 3.4 9.1 8.5 10.6 5.1-1.5 8.5-5.7 8.5-10.6v-6.3L919 113.5Z" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M919 119v5.5M919 127.6v.4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="948" y="121" fill="#c4183f" font-size="17" font-weight="800" letter-spacing="0.3">FRAUD ALERT DETECTED</text>
+    <text x="948" y="142" fill="#a3122f" font-size="12.5">P(fraud) ≥ decision threshold</text>
+
+    <text x="886" y="190" fill="#4a5361" font-size="14" font-weight="600">Fraud probability</text>
+    <text x="1188" y="192" fill="#c4183f" font-size="24" font-weight="700" text-anchor="end" font-family="Consolas, 'Courier New', monospace">99.3%</text>
+    <rect x="886" y="204" width="302" height="10" rx="5" fill="url(#meter)"/>
+    <rect x="1153" y="198" width="3" height="22" rx="1.5" fill="#2b3340"/>
+    <text x="1154" y="236" fill="#67707d" font-size="11.5" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">t = 0.886</text>
+
+    <line x1="886" y1="254" x2="1188" y2="254" stroke="#e2e7ef"/>
+    <g font-size="12" fill="#67707d" font-weight="600">
+      <text x="886" y="278">RECALL</text>
+      <text x="988" y="278">PRECISION</text>
+      <text x="1100" y="278">PR-AUC</text>
+    </g>
+    <g font-size="22" fill="#2b3340" font-weight="700" font-family="Consolas, 'Courier New', monospace">
+      <text x="886" y="307">0.779</text>
+      <text x="988" y="307">0.871</text>
+      <text x="1100" y="307">0.810</text>
+    </g>
+  </g>
+</svg>
