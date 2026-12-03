@@ -1,0 +1,33 @@
+# FraudShield – local stack. Train the model first (see README), artifacts are mounted read-only.
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      FRAUDSHIELD_DB_PATH: /app/data/fraudshield.db
+      FRAUDSHIELD_ARTIFACTS_DIR: /app/artifacts
+      FRAUDSHIELD_CORS_ORIGINS: http://localhost:5173
+    volumes:
+      - ./backend/artifacts:/app/artifacts:ro
+      - fraudshield-db:/app/data
+
+  frontend:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_PROXY_TARGET: http://backend:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+volumes:
+  fraudshield-db:

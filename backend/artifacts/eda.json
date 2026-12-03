@@ -1,0 +1,603 @@
+{
+  "rows": 284807,
+  "columns": 31,
+  "fraud": 492,
+  "legit": 284315,
+  "fraud_pct": 0.1727,
+  "missing_values": 0,
+  "duplicate_rows": 1081,
+  "duplicate_fraud_rows": 19,
+  "amount_stats": {
+    "legit": {
+      "count": 284315,
+      "mean": 88.291,
+      "median": 22.0,
+      "min": 0.0,
+      "max": 25691.16,
+      "std": 250.1051
+    },
+    "fraud": {
+      "count": 492,
+      "mean": 122.2113,
+      "median": 9.25,
+      "min": 0.0,
+      "max": 2125.87,
+      "std": 256.6833
+    }
+  },
+  "amount_histogram": [
+    {
+      "bin_start": 0.0,
+      "bin_end": 1.0,
+      "legit": 16736,
+      "fraud": 68
+    },
+    {
+      "bin_start": 1.0,
+      "bin_end": 2.0,
+      "legit": 30059,
+      "fraud": 127
+    },
+    {
+      "bin_start": 2.0,
+      "bin_end": 5.0,
+      "legit": 20447,
+      "fraud": 26
+    },
+    {
+      "bin_start": 5.0,
+      "bin_end": 10.0,
+      "legit": 29823,
+      "fraud": 28
+    },
+    {
+      "bin_start": 10.0,
+      "bin_end": 20.0,
+      "legit": 39792,
+      "fraud": 22
+    },
+    {
+      "bin_start": 20.0,
+      "bin_end": 50.0,
+      "legit": 52542,
+      "fraud": 34
+    },
+    {
+      "bin_start": 50.0,
+      "bin_end": 100.0,
+      "legit": 37661,
+      "fraud": 57
+    },
+    {
+      "bin_start": 100.0,
+      "bin_end": 200.0,
+      "legit": 28025,
+      "fraud": 45
+    },
+    {
+      "bin_start": 200.0,
+      "bin_end": 500.0,
+      "legit": 19773,
+      "fraud": 50
+    },
+    {
+      "bin_start": 500.0,
+      "bin_end": 1000.0,
+      "legit": 6397,
+      "fraud": 26
+    },
+    {
+      "bin_start": 1000.0,
+      "bin_end": 2000.0,
+      "legit": 2370,
+      "fraud": 8
+    },
+    {
+      "bin_start": 2000.0,
+      "bin_end": 5000.0,
+      "legit": 635,
+      "fraud": 1
+    },
+    {
+      "bin_start": 5000.0,
+      "bin_end": 10000.0,
+      "legit": 47,
+      "fraud": 0
+    },
+    {
+      "bin_start": 10000.0,
+      "bin_end": 20000.0,
+      "legit": 7,
+      "fraud": 0
+    },
+    {
+      "bin_start": 20000.0,
+      "bin_end": 50000.0,
+      "legit": 1,
+      "fraud": 0
+    }
+  ],
+  "hourly": [
+    {
+      "hour": 0,
+      "legit": 7689,
+      "fraud": 6,
+      "fraud_rate": 0.078
+    },
+    {
+      "hour": 1,
+      "legit": 4210,
+      "fraud": 10,
+      "fraud_rate": 0.237
+    },
+    {
+      "hour": 2,
+      "legit": 3271,
+      "fraud": 57,
+      "fraud_rate": 1.7127
+    },
+    {
+      "hour": 3,
+      "legit": 3475,
+      "fraud": 17,
+      "fraud_rate": 0.4868
+    },
+    {
+      "hour": 4,
+      "legit": 2186,
+      "fraud": 23,
+      "fraud_rate": 1.0412
+    },
+    {
+      "hour": 5,
+      "legit": 2979,
+      "fraud": 11,
+      "fraud_rate": 0.3679
+    },
+    {
+      "hour": 6,
+      "legit": 4092,
+      "fraud": 9,
+      "fraud_rate": 0.2195
+    },
+    {
+      "hour": 7,
+      "legit": 7220,
+      "fraud": 23,
+      "fraud_rate": 0.3175
+    },
+    {
+      "hour": 8,
+      "legit": 10267,
+      "fraud": 9,
+      "fraud_rate": 0.0876
+    },
+    {
+      "hour": 9,
+      "legit": 15822,
+      "fraud": 16,
+      "fraud_rate": 0.101
+    },
+    {
+      "hour": 10,
+      "legit": 16590,
+      "fraud": 8,
+      "fraud_rate": 0.0482
+    },
+    {
+      "hour": 11,
+      "legit": 16803,
+      "fraud": 53,
+      "fraud_rate": 0.3144
+    },
+    {
+      "hour": 12,
+      "legit": 15403,
+      "fraud": 17,
+      "fraud_rate": 0.1102
+    },
+    {
+      "hour": 13,
+      "legit": 15348,
+      "fraud": 17,
+      "fraud_rate": 0.1106
+    },
+    {
+      "hour": 14,
+      "legit": 16547,
+      "fraud": 23,
+      "fraud_rate": 0.1388
+    },
+    {
+      "hour": 15,
+      "legit": 16435,
+      "fraud": 26,
+      "fraud_rate": 0.1579
+    },
+    {
+      "hour": 16,
+      "legit": 16431,
+      "fraud": 22,
+      "fraud_rate": 0.1337
+    },
+    {
+      "hour": 17,
+      "legit": 16137,
+      "fraud": 29,
+      "fraud_rate": 0.1794
+    },
+    {
+      "hour": 18,
+      "legit": 17006,
+      "fraud": 33,
+      "fraud_rate": 0.1937
+    },
+    {
+      "hour": 19,
+      "legit": 15630,
+      "fraud": 19,
+      "fraud_rate": 0.1214
+    },
+    {
+      "hour": 20,
+      "legit": 16738,
+      "fraud": 18,
+      "fraud_rate": 0.1074
+    },
+    {
+      "hour": 21,
+      "legit": 17687,
+      "fraud": 16,
+      "fraud_rate": 0.0904
+    },
+    {
+      "hour": 22,
+      "legit": 15432,
+      "fraud": 9,
+      "fraud_rate": 0.0583
+    },
+    {
+      "hour": 23,
+      "legit": 10917,
+      "fraud": 21,
+      "fraud_rate": 0.192
+    }
+  ],
+  "time_series": [
+    {
+      "hour_index": 0,
+      "legit": 3961,
+      "fraud": 2
+    },
+    {
+      "hour_index": 1,
+      "legit": 2215,
+      "fraud": 2
+    },
+    {
+      "hour_index": 2,
+      "legit": 1555,
+      "fraud": 21
+    },
+    {
+      "hour_index": 3,
+      "legit": 1808,
+      "fraud": 13
+    },
+    {
+      "hour_index": 4,
+      "legit": 1076,
+      "fraud": 6
+    },
+    {
+      "hour_index": 5,
+      "legit": 1670,
+      "fraud": 11
+    },
+    {
+      "hour_index": 6,
+      "legit": 1828,
+      "fraud": 3
+    },
+    {
+      "hour_index": 7,
+      "legit": 3345,
+      "fraud": 23
+    },
+    {
+      "hour_index": 8,
+      "legit": 5174,
+      "fraud": 5
+    },
+    {
+      "hour_index": 9,
+      "legit": 7863,
+      "fraud": 15
+    },
+    {
+      "hour_index": 10,
+      "legit": 8286,
+      "fraud": 2
+    },
+    {
+      "hour_index": 11,
+      "legit": 8474,
+      "fraud": 43
+    },
+    {
+      "hour_index": 12,
+      "legit": 7723,
+      "fraud": 9
+    },
+    {
+      "hour_index": 13,
+      "legit": 7576,
+      "fraud": 9
+    },
+    {
+      "hour_index": 14,
+      "legit": 8016,
+      "fraud": 13
+    },
+    {
+      "hour_index": 15,
+      "legit": 7822,
+      "fraud": 14
+    },
+    {
+      "hour_index": 16,
+      "legit": 7772,
+      "fraud": 14
+    },
+    {
+      "hour_index": 17,
+      "legit": 7870,
+      "fraud": 12
+    },
+    {
+      "hour_index": 18,
+      "legit": 8592,
+      "fraud": 15
+    },
+    {
+      "hour_index": 19,
+      "legit": 7987,
+      "fraud": 7
+    },
+    {
+      "hour_index": 20,
+      "legit": 8972,
+      "fraud": 8
+    },
+    {
+      "hour_index": 21,
+      "legit": 9881,
+      "fraud": 14
+    },
+    {
+      "hour_index": 22,
+      "legit": 8974,
+      "fraud": 3
+    },
+    {
+      "hour_index": 23,
+      "legit": 6065,
+      "fraud": 17
+    },
+    {
+      "hour_index": 24,
+      "legit": 3728,
+      "fraud": 4
+    },
+    {
+      "hour_index": 25,
+      "legit": 1995,
+      "fraud": 8
+    },
+    {
+      "hour_index": 26,
+      "legit": 1716,
+      "fraud": 36
+    },
+    {
+      "hour_index": 27,
+      "legit": 1667,
+      "fraud": 4
+    },
+    {
+      "hour_index": 28,
+      "legit": 1110,
+      "fraud": 17
+    },
+    {
+      "hour_index": 29,
+      "legit": 1309,
+      "fraud": 0
+    },
+    {
+      "hour_index": 30,
+      "legit": 2264,
+      "fraud": 6
+    },
+    {
+      "hour_index": 31,
+      "legit": 3875,
+      "fraud": 0
+    },
+    {
+      "hour_index": 32,
+      "legit": 5093,
+      "fraud": 4
+    },
+    {
+      "hour_index": 33,
+      "legit": 7959,
+      "fraud": 1
+    },
+    {
+      "hour_index": 34,
+      "legit": 8304,
+      "fraud": 6
+    },
+    {
+      "hour_index": 35,
+      "legit": 8329,
+      "fraud": 10
+    },
+    {
+      "hour_index": 36,
+      "legit": 7680,
+      "fraud": 8
+    },
+    {
+      "hour_index": 37,
+      "legit": 7772,
+      "fraud": 8
+    },
+    {
+      "hour_index": 38,
+      "legit": 8531,
+      "fraud": 10
+    },
+    {
+      "hour_index": 39,
+      "legit": 8613,
+      "fraud": 12
+    },
+    {
+      "hour_index": 40,
+      "legit": 8659,
+      "fraud": 8
+    },
+    {
+      "hour_index": 41,
+      "legit": 8267,
+      "fraud": 17
+    },
+    {
+      "hour_index": 42,
+      "legit": 8414,
+      "fraud": 18
+    },
+    {
+      "hour_index": 43,
+      "legit": 7643,
+      "fraud": 12
+    },
+    {
+      "hour_index": 44,
+      "legit": 7766,
+      "fraud": 10
+    },
+    {
+      "hour_index": 45,
+      "legit": 7806,
+      "fraud": 2
+    },
+    {
+      "hour_index": 46,
+      "legit": 6458,
+      "fraud": 6
+    },
+    {
+      "hour_index": 47,
+      "legit": 4852,
+      "fraud": 4
+    }
+  ],
+  "class_correlation": [
+    {
+      "feature": "V17",
+      "correlation": -0.3265
+    },
+    {
+      "feature": "V14",
+      "correlation": -0.3025
+    },
+    {
+      "feature": "V12",
+      "correlation": -0.2606
+    },
+    {
+      "feature": "V10",
+      "correlation": -0.2169
+    },
+    {
+      "feature": "V16",
+      "correlation": -0.1965
+    },
+    {
+      "feature": "V3",
+      "correlation": -0.193
+    },
+    {
+      "feature": "V7",
+      "correlation": -0.1873
+    },
+    {
+      "feature": "V11",
+      "correlation": 0.1549
+    },
+    {
+      "feature": "V4",
+      "correlation": 0.1334
+    },
+    {
+      "feature": "V18",
+      "correlation": -0.1115
+    },
+    {
+      "feature": "V1",
+      "correlation": -0.1013
+    },
+    {
+      "feature": "V9",
+      "correlation": -0.0977
+    },
+    {
+      "feature": "V5",
+      "correlation": -0.095
+    },
+    {
+      "feature": "V2",
+      "correlation": 0.0913
+    },
+    {
+      "feature": "V6",
+      "correlation": -0.0436
+    }
+  ],
+  "outliers": {
+    "method": "IQR on Amount",
+    "k": 1.5,
+    "q1": 5.6,
+    "q3": 77.165,
+    "iqr": 71.565,
+    "lower": -101.7475,
+    "upper": 184.5125,
+    "count": 31904,
+    "pct": 11.202,
+    "by_class": {
+      "legit": 31813,
+      "fraud": 91
+    }
+  },
+  "units": {
+    "fraud_pct": "percent",
+    "hourly.fraud_rate": "percent",
+    "outliers.pct": "percent",
+    "Amount": "transaction amount (currency not stated by the source)",
+    "hour": "(Time // 3600) % 24, relative to the first transaction, not wall-clock"
+  },
+  "source": "Kaggle: mlg-ulb/creditcardfraud (ULB Machine Learning Group & Worldline)",
+  "generated_at": "2026-12-02T05:22:46Z",
+  "figures": {
+    "class_balance": "eda_class_balance.png",
+    "amount_distribution": "eda_amount_distribution.png",
+    "hourly_fraud_rate": "eda_hourly_fraud_rate.png",
+    "time_series": "eda_time_series.png",
+    "class_correlation": "eda_class_correlation.png",
+    "correlation_heatmap": "eda_correlation_heatmap.png",
+    "feature_boxplots": "eda_feature_boxplots.png"
+  }
+}

@@ -1,0 +1,51 @@
+# --- Secrets / credentials (never commit) ---
+.env
+.env.*
+!.env.example
+kaggle.json
+**/.kaggle/
+access_token
+access_token.txt
+.claude/settings.local.json
+
+# --- Dataset (download yourself, see docs/dataset.md) ---
+backend/data/raw/*
+!backend/data/raw/.gitkeep
+backend/data/processed/*
+!backend/data/processed/.gitkeep
+*.zip
+
+# --- Runtime data ---
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backend/uploads/
+*.log
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# --- Model artifacts (reproducible via `python -m ml.train`) ---
+*.joblib
+backend/artifacts/.staging-*/
+
+# --- Node ---
+node_modules/
+frontend/dist/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

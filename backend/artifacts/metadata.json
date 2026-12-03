@@ -1,0 +1,120 @@
+{
+  "model_name": "XGBoost",
+  "model_key": "xgboost",
+  "imbalance_strategy": "smote",
+  "threshold": 0.885663,
+  "threshold_method": "max F2 on validation split (recall-weighted)",
+  "feature_columns": [
+    "Time",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount"
+  ],
+  "trained_at": "2026-12-02T05:21:56Z",
+  "dataset": {
+    "rows": 284807,
+    "fraud": 492,
+    "legit": 284315,
+    "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+    "source": "Kaggle: mlg-ulb/creditcardfraud (ULB Machine Learning Group & Worldline)",
+    "url": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+    "file_name": "creditcard.csv",
+    "counts_match_expected": true
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "train_rows": 226980,
+    "test_rows": 56746,
+    "stratified": true,
+    "deduplicated": true,
+    "duplicates_removed": 1081,
+    "train_fraud": 378,
+    "test_fraud": 95,
+    "validation": {
+      "fraction_of_train": 0.2,
+      "rows": 45396,
+      "fraud": 76,
+      "sub_train_rows": 181584,
+      "used_for": "imbalance-strategy selection and threshold tuning"
+    }
+  },
+  "library_versions": {
+    "python": "3.14.3",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "imblearn": "0.14.2",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2"
+  },
+  "selection_criterion": "Highest mean CV PR-AUC (average precision, 5-fold stratified CV on the training portion), tie-break: higher validation recall at the model's F2-tuned threshold (scores compared at 4 decimals; remaining ties go to the simpler model in the order Logistic Regression, Decision Tree, Random Forest, XGBoost). Accuracy is not used (labelling every transaction legitimate already gives 99.83% accuracy on this dataset) and the test split is never used for selection; test metrics are reported for all models.",
+  "training": {
+    "fast": false,
+    "cv": true,
+    "cv_folds": 5,
+    "models": [
+      "logistic_regression",
+      "decision_tree",
+      "random_forest",
+      "xgboost"
+    ],
+    "strategies": [
+      "class_weight",
+      "smote",
+      "undersample"
+    ],
+    "final_fit": "chosen pipeline refit on train + validation",
+    "run_seconds": 126.8,
+    "timings": {
+      "Verify dataset": 0.18,
+      "Load dataset": 0.7,
+      "EDA (eda.json + eda_*.png)": 2.16,
+      "Split (dedup + stratified train/test, validation carve-out)": 0.99,
+      "Evaluation figures": 0.65,
+      "Save models": 0.08,
+      "Verify model.joblib loads in a fresh interpreter (python -I, no 'ml')": 1.74,
+      "Publish artifacts": 0.0
+    }
+  },
+  "artifacts": {
+    "model": "model.joblib",
+    "preprocessor": "preprocessor.joblib",
+    "metrics": "metrics.json",
+    "samples": "sample_transactions.json",
+    "eda": "eda.json",
+    "all_models": {
+      "logistic_regression": "models/logistic_regression.joblib",
+      "decision_tree": "models/decision_tree.joblib",
+      "random_forest": "models/random_forest.joblib",
+      "xgboost": "models/xgboost.joblib"
+    }
+  }
+}

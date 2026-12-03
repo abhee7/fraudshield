@@ -1,0 +1,327 @@
+/*
+ * FraudShield design tokens — Tailwind CSS v4 (CSS-first config).
+ * Owner: UI/UX agent. Every token below becomes a Tailwind utility, e.g.
+ *   --color-surface-2  ->  bg-surface-2 / border-surface-2 / text-surface-2
+ *   --color-danger-400 ->  text-danger-400, bg-danger-500/15 (opacity modifiers work)
+ *   --font-mono        ->  font-mono
+ *   --animate-fade-in  ->  animate-fade-in
+ * Full documentation: docs/design-system.md
+ */
+@import 'tailwindcss';
+
+/*
+ * THEMES. The values in @theme below are the DEFAULT LIGHT theme (ArchitectUI-inspired: white header and
+ * sidebar, #F1F4F6 page, royal blue #3F6AD8). The dark-navy theme overrides the same variables under
+ * `:root[data-theme='dark']` further down. index.html sets `data-theme` before first paint from
+ * localStorage ('fraudshield-theme'); src/hooks/useTheme.ts switches it at runtime.
+ * Token NAMES and their ROLES are identical in both themes, so components never branch on the theme:
+ *   *-300 / *-400  = status/brand TEXT colours (darker in light, brighter in dark)
+ *   *-500          = vivid fill used for tints (bg-x-500/15), dots and glows
+ *   *-600          = solid fill behind white text (≥4.5:1 in both themes)
+ */
+@theme {
+  /* ── Typography ─────────────────────────────────────────────── */
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+
+  /* ── Surfaces (light, layered back -> front) ─────────────────── */
+  --color-canvas: #f1f4f6; /* page background (ArchitectUI body) */
+  --color-surface: #ffffff; /* cards, header, sidebar */
+  --color-surface-2: #f7f9fc; /* raised: inputs, table header, hovered rows */
+  --color-surface-3: #e8eefa; /* highest: active nav, pressed, popovers */
+  --color-line: #e2e7ef; /* default 1px border / dividers */
+  --color-line-strong: #cbd3df; /* emphasised border, input border */
+
+  /* ── Text ───────────────────────────────────────────────────── */
+  --color-fg: #2b3340; /* primary text (≈12:1 on canvas) */
+  --color-fg-muted: #4a5361; /* secondary text (≈7:1) */
+  --color-fg-subtle: #67707d; /* captions, axis labels (≥4.6:1 on every surface) */
+
+  /* ── Brand: royal blue ──────────────────────────────────────── */
+  --color-primary-200: #233f94;
+  --color-primary-300: #3157c4; /* link / emphasised text */
+  --color-primary-400: #3f6ad8; /* icons, focus ring, active nav */
+  --color-primary-500: #3f6ad8; /* tints, glows, chart highlight */
+  --color-primary-600: #3762d0; /* primary button fill (white text 5.2:1) */
+  --color-primary-700: #2c50b0;
+  --color-primary-900: #dbe4f9;
+
+  /* ── Status (always paired with an icon + label, never colour alone) ── */
+  --color-success-300: #0d6b42;
+  --color-success-400: #13804f; /* LEGITIMATE / LOW risk text */
+  --color-success-500: #3ac47d;
+  --color-success-600: #198754;
+
+  --color-warning-300: #7a5000;
+  --color-warning-400: #946200; /* MEDIUM risk text */
+  --color-warning-500: #f7b924;
+  --color-warning-600: #b87908;
+
+  --color-serious-300: #933c0a;
+  --color-serious-400: #b0480c; /* HIGH risk text */
+  --color-serious-500: #f06a24;
+  --color-serious-600: #c2501a;
+
+  --color-danger-300: #a3122f;
+  --color-danger-400: #c4183f; /* FRAUD / CRITICAL risk text */
+  --color-danger-500: #d92550;
+  --color-danger-600: #c4183f; /* danger button fill (white text 5.8:1) */
+
+  /* Secondary accent (orchid) — "Model" provenance tag, model-related highlights. Not a status. */
+  --color-orchid-300: #86409a;
+  --color-orchid-500: #b565c6;
+
+  /* Semantic aliases */
+  --color-fraud: #d92550;
+  --color-legit: #19a08a;
+  --color-risk-low: #13804f;
+  --color-risk-medium: #946200;
+  --color-risk-high: #b0480c;
+  --color-risk-critical: #c4183f;
+
+  /* ── Data-viz categorical palette (validated: dark mode, CVD-separated) ──
+     Fixed order, never cycled. Mirrored in src/components/ui/chartTheme.ts */
+  --color-chart-1: #3b8beb; /* azure  */
+  --color-chart-2: #c8742a; /* copper */
+  --color-chart-3: #b565c6; /* orchid */
+  --color-chart-4: #1fa38a; /* teal   */
+  --color-chart-5: #b08f1c; /* ochre  */
+
+  /* ── Elevation & glow (ArchitectUI soft card shadow in light) ── */
+  --shadow-card:
+    0 0.46875rem 2.1875rem rgb(4 9 20 / 0.03), 0 0.9375rem 1.40625rem rgb(4 9 20 / 0.03),
+    0 0.25rem 0.53125rem rgb(4 9 20 / 0.05), 0 0.125rem 0.1875rem rgb(4 9 20 / 0.03);
+  --shadow-pop: 0 0 0 1px rgb(203 211 223 / 0.9), 0 18px 40px -12px rgb(4 9 20 / 0.2);
+  --shadow-glow: 0 0 0 1px rgb(63 106 216 / 0.3), 0 8px 22px -8px rgb(63 106 216 / 0.55);
+  --shadow-glow-danger: 0 0 0 1px rgb(196 24 63 / 0.3), 0 8px 22px -8px rgb(217 37 80 / 0.5);
+
+  /* ── Motion (disabled under prefers-reduced-motion, see bottom) ── */
+  --ease-snappy: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-fade-in: fade-in 280ms var(--ease-snappy) both;
+  --animate-slide-up: slide-up 360ms var(--ease-snappy) both;
+  --animate-slide-in-left: slide-in-left 260ms var(--ease-snappy) both;
+  --animate-pulse-ring: pulse-ring 1.8s ease-out infinite;
+  --animate-pulse-dot: pulse-dot 1.8s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-in-left {
+    from { opacity: 0; transform: translateX(-16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 currentColor; opacity: 0.55; }
+    70% { box-shadow: 0 0 0 7px transparent; opacity: 0; }
+    100% { box-shadow: 0 0 0 0 transparent; opacity: 0; }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+}
+
+/* ── Non-utility theme variables (light defaults) ─────────────── */
+:root {
+  color-scheme: light;
+  /* Sequential single-hue ramp for heatmaps: index 0 = lowest value. Light theme: pale -> deep blue. */
+  --seq-0: #eef3fd;
+  --seq-1: #d5e1fb;
+  --seq-2: #b0c6f5;
+  --seq-3: #86a6ec;
+  --seq-4: #3f6ad8;
+  --seq-5: #2a4ba8;
+  --logo-spike: #ffffff;
+  --logo-fill-opacity: 1;
+  --brand-gradient: linear-gradient(100deg, #233f94 5%, #3f6ad8 70%);
+  --grid-line: rgb(63 106 216 / 0.05);
+  --sidebar-active-bg: #e0f3ff;
+  --header-bg: rgb(255 255 255 / 0.92);
+  --page-title-bg: rgb(255 255 255 / 0.55);
+}
+
+/* ── Dark-navy theme (the original FraudShield palette) ───────── */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-canvas: #070b18;
+  --color-surface: #0b1124;
+  --color-surface-2: #111a33;
+  --color-surface-3: #18233f;
+  --color-line: #1c2747;
+  --color-line-strong: #2a3961;
+
+  --color-fg: #eef2ff;
+  --color-fg-muted: #b4bed6;
+  --color-fg-subtle: #8792b2;
+
+  --color-primary-200: #bcd4ff;
+  --color-primary-300: #8ab6ff;
+  --color-primary-400: #4c8dff;
+  --color-primary-500: #2f74ff;
+  --color-primary-600: #1d5ef0;
+  --color-primary-700: #1747c2;
+  --color-primary-900: #0e2556;
+
+  --color-success-300: #86efcb;
+  --color-success-400: #34d399;
+  --color-success-500: #10b981;
+  --color-success-600: #0a8f65;
+
+  --color-warning-300: #fcd68a;
+  --color-warning-400: #f7b93e;
+  --color-warning-500: #e59e0b;
+  --color-warning-600: #b87908;
+
+  --color-serious-300: #ffb98f;
+  --color-serious-400: #ff8b4d;
+  --color-serious-500: #f06a24;
+  --color-serious-600: #c2501a;
+
+  --color-danger-300: #ffa3ab;
+  --color-danger-400: #ff5d6c;
+  --color-danger-500: #e5484d;
+  --color-danger-600: #c42b3c;
+
+  --color-orchid-300: #dcb3e6;
+  --color-orchid-500: #b565c6;
+
+  --color-fraud: #e5484d;
+  --color-legit: #19a08a;
+  --color-risk-low: #34d399;
+  --color-risk-medium: #f7b93e;
+  --color-risk-high: #ff8b4d;
+  --color-risk-critical: #ff5d6c;
+
+  --shadow-card: inset 0 1px 0 0 rgb(255 255 255 / 0.035), 0 12px 32px -16px rgb(0 0 0 / 0.7);
+  --shadow-pop: 0 0 0 1px rgb(42 57 97 / 0.9), 0 18px 40px -12px rgb(0 0 0 / 0.75);
+  --shadow-glow: 0 0 0 1px rgb(76 141 255 / 0.35), 0 8px 28px -8px rgb(47 116 255 / 0.55);
+  --shadow-glow-danger: 0 0 0 1px rgb(255 93 108 / 0.4), 0 8px 28px -8px rgb(229 72 77 / 0.55);
+
+  /* Dark theme ramp: dim -> bright (high values glow on navy). */
+  --seq-0: #13254d;
+  --seq-1: #1a3a7a;
+  --seq-2: #2153ad;
+  --seq-3: #2f74ff;
+  --seq-4: #6da2ff;
+  --seq-5: #b0ccff;
+  --logo-spike: #eef2ff;
+  --logo-fill-opacity: 0.35;
+  --brand-gradient: linear-gradient(100deg, #eef2ff 10%, #8ab6ff 55%, #4c8dff 90%);
+  --grid-line: rgb(135 146 178 / 0.06);
+  --sidebar-active-bg: #18233f;
+  --header-bg: rgb(11 17 36 / 0.88);
+  --page-title-bg: rgb(11 17 36 / 0.45);
+}
+
+/* ── Custom utilities ─────────────────────────────────────────── */
+
+/* Tabular, slashed-zero figures for every number, amount, ID and percentage. */
+@utility num {
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: 'tnum', 'zero';
+}
+
+/* Faint 1px technical grid used on the app backdrop and hero areas. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Brand gradient text — use sparingly (logo wordmark, one hero word). */
+@utility text-gradient-brand {
+  background-image: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hairline highlight along the top edge of a card (cyber "scanline" accent). */
+@utility edge-highlight {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, transparent, rgb(76 141 255 / 0.55), transparent);
+    pointer-events: none;
+  }
+}
+
+/* ── Base ─────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* One consistent, highly visible keyboard focus ring for every focusable element. */
+  :focus-visible {
+    outline: 2px solid var(--color-primary-400);
+    outline-offset: 2px;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  ::selection {
+    background-color: rgb(63 106 216 / 0.3);
+    color: var(--color-fg);
+  }
+
+  /* Slim scrollbars that sit inside the navy surfaces. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+
+  /* Native buttons get the pointer cursor (Tailwind v4 preflight resets it). */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  code,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+}
+
+/* ── Reduced motion: kill animations & transitions globally ──── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F1F4F6" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Apply the saved theme before first paint (no flash). Same key as src/hooks/useTheme.ts. -->
+    <script>
+      try {
+        if (localStorage.getItem('fraudshield-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+      } catch (e) {}
+    </script>
+    <meta
+      name="description"
+      content="FraudShield — academic credit-card fraud detection prototype. Detect Fraud. Protect Every Transaction."
+    />
+    <title>FraudShield — Credit Card Fraud Detection</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

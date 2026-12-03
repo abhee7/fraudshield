@@ -1,0 +1,32 @@
+# --- API ---
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.8
+pydantic-settings>=2.4
+python-multipart>=0.0.9
+python-dotenv>=1.0
+
+# --- Data science / ML ---
+# Pinned to the versions the model was trained with, so model.joblib unpickles identically.
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.9.1
+xgboost==3.4.1
+imbalanced-learn==0.14.2
+joblib>=1.4
+matplotlib>=3.9
+seaborn>=0.13
+
+# --- Dataset download ---
+kaggle>=1.6
+six>=1.16          # kaggle client dependency missing from its metadata on py3.14
+
+# --- Notebook ---
+nbformat>=5.10
+ipykernel>=6.29
+nbconvert>=7.16
+nbclient>=0.10
+
+# --- Testing ---
+pytest>=8.3
+httpx>=0.27
