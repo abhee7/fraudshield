@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { cn } from './cn'
 
 export const BRAND_NAME = 'FraudShield'
-export const BRAND_TAGLINE = 'Detect Fraud. Protect Every Transaction.'
+export const BRAND_TAGLINE = 'Catch card fraud with machine learning'
 
 export interface LogoMarkProps {
   size?: number

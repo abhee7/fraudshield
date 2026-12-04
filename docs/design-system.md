@@ -4,7 +4,7 @@
 > and `frontend/src/components/ui/**` (primitives). Pages and data-fetching belong to the Frontend agent.
 > A living, dev-only style guide is served at **`/design`** when running `npm run dev`.
 
-**Brand:** FraudShield · **Tagline:** *Detect Fraud. Protect Every Transaction.*
+**Brand:** FraudShield · **Tagline:** *Catch card fraud with machine learning* (academic prototype — avoid wording that implies production-grade protection)
 **Personality:** a clean fintech admin console in the style of the **ArchitectUI** dashboard template —
 white header and sidebar on a light-grey page, one royal-blue accent — with the original **dark-navy**
 security-console theme one click away. Colour is reserved for meaning (fraud, risk, provenance); everything

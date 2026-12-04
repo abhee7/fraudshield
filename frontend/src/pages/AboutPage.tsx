@@ -81,7 +81,7 @@ export default function AboutPage() {
         eyebrow="Project"
         title="About FraudShield"
         icon={Info}
-        description="Detect Fraud. Protect Every Transaction. — an academic study of machine-learning fraud detection on real, public credit-card data."
+        description="Catch card fraud with machine learning — an academic study of machine-learning fraud detection on real, public credit-card data."
       />
 
       <Alert tone="warning" title="Academic prototype — not a production security system" icon={GraduationCap}>

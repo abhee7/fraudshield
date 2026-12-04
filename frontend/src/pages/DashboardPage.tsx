@@ -144,8 +144,8 @@ export default function DashboardPage() {
         iconElement={<LogoMark size={38} title="FraudShield" />}
         title={
           <>
-            <span className="text-gradient-brand font-semibold">FraudShield</span> — Detect Fraud. Protect Every
-            Transaction.
+            <span className="text-gradient-brand font-semibold">FraudShield</span> — Catch card fraud with machine
+            learning
           </>
         }
         description="Machine-learning models trained on the public ULB credit-card fraud dataset score each transaction’s probability of fraud. Dataset statistics and live activity of this instance are shown separately below."
