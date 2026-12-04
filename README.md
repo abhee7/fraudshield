@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="FraudShield — Detect Fraud. Protect Every Transaction." width="100%">
+  <img src="docs/assets/banner.svg" alt="FraudShield — Catch card fraud with machine learning. Academic prototype." width="100%">
 </p>
 
 <p align="center">
@@ -405,4 +405,4 @@ FraudShield/
   admin template by DashboardPack (MIT), rebuilt in Tailwind. No template code is bundled.
 - Built with scikit-learn, XGBoost, imbalanced-learn, FastAPI, React, Recharts and Tailwind CSS.
 
-<p align="center"><sub>FraudShield · Detect Fraud. Protect Every Transaction. · Academic prototype</sub></p>
+<p align="center"><sub>FraudShield · Catch card fraud with machine learning · Academic prototype</sub></p>
